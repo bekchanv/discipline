@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sardorning Disciplinesi</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg,#141e30,#243b55);
+    color:white;
+}
+
+.container{
+    width:450px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(15px);
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 0 40px rgba(0,0,0,0.6);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+    letter-spacing:2px;
+}
+
+.input-group{
+    display:flex;
+    gap:10px;
+}
+
+input{
+    flex:1;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    outline:none;
+    background:rgba(255,255,255,0.1);
+    color:white;
+}
+
+input::placeholder{
+    color:#bbb;
+}
+
+button{
+    padding:12px 18px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(45deg,#00ffcc,#0066ff);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+ul{
+    list-style:none;
+    margin-top:20px;
+}
+
+li{
+    background:rgba(255,255,255,0.08);
+    padding:12px;
+    border-radius:10px;
+    margin-bottom:10px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    animation:fadeIn 0.4s ease;
+}
+
+li span{
+    cursor:pointer;
+}
+
+.delete{
+    background:red;
+    padding:6px 10px;
+    border-radius:6px;
+    font-size:12px;
+}
+
+.delete:hover{
+    background:darkred;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.footer{
+    text-align:center;
+    margin-top:15px;
+    font-size:13px;
+    color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Discipline !</h1>
+
+    <div class="input-group">
+        <input type="text" id="taskInput" placeholder="Bugun nima qilasan?">
+        <button onclick="addTask()">Qo'shish</button>
+    </div>
+
+    <ul id="taskList"></ul>
+
+    <div class="footer">
+        Intizom – har kuni kichik g‘alaba.
+    </div>
+</div>
+
+<script>
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+function renderTasks(){
+    const list = document.getElementById("taskList");
+    list.innerHTML = "";
+    tasks.forEach((task,index)=>{
+        const li = document.createElement("li");
+        li.innerHTML = `
+            <span>${task}</span>
+            <button class="delete" onclick="deleteTask(${index})">X</button>
+        `;
+        list.appendChild(li);
+    });
+}
+
+function addTask(){
+    const input = document.getElementById("taskInput");
+    if(input.value.trim() === "") return;
+    tasks.push(input.value);
+    localStorage.setItem("tasks",JSON.stringify(tasks));
+    input.value="";
+    renderTasks();
+}
+
+function deleteTask(index){
+    tasks.splice(index,1);
+    localStorage.setItem("tasks",JSON.stringify(tasks));
+    renderTasks();
+}
+
+document.getElementById("taskInput").addEventListener("keypress",function(e){
+    if(e.key==="Enter"){
+        addTask();
+    }
+});
+
+renderTasks();
+</script>
+
+</body>
+</html>
